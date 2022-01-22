@@ -11,5 +11,7 @@ The plan:
 There are some catches with this method:
 - When placing a break point, we need to make sure the 8E byte (MOV {ES,DS},something instruction) is not part of an other instruction
   - For that, we need to implement a sort of disassembler, and check bytes before 8E
+- Also, if the MOV instruction loads from memory (instead of an other register), can have a segment prefix byte, which itself could be part of a previous instruction
+  - We can use the previous method to make sure, a valid looking segment prefix byte is not part of a previous instruction
 - We also need to make sure, that we don't place break point into data area, only into code
   - The previous part could help: if it finds illegal CPU opcodes, then it's probably a data area, and skips creating B.P.
