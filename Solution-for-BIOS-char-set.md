@@ -10,6 +10,6 @@ The plan:
 
 There are some catches with this method:
 - When placing a break point, we need to make sure the 8E byte (MOV {ES,DS},something instruction) is not part of an other instruction
- - For that, we need to implement a sort of disassembler, and check bytes before 8E
+  - For that, we need to implement a sort of disassembler, and check bytes before 8E
 - We also need to make sure, that we don't place break point into data area, only into code
- - The previous part could help: if it finds illegal CPU opcodes, then it's probably a data area, and skips creating B.P.
+  - The previous part could help: if it finds illegal CPU opcodes, then it's probably a data area, and skips creating B.P.
