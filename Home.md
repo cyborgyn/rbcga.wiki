@@ -14,4 +14,4 @@ If you plan to contribute, here are some info:
 
 ### [[Problem statements]]
 
-### [[Solution for BIOS char set]]
+#### [[Solution for BIOS char set]]
