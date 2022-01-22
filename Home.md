@@ -12,4 +12,4 @@ If you plan to contribute, here are some info:
 - I use Kermit to push and run testing binaries to the Rainbow, where Kermit is started in server mode
 - **CGA.COM** has an additional parameter: **TEST**, which if defined, can run on Rainbows with less than required memory, placing a test CGA frame buffer inside it's TSR's segment, but only **CGATST.COM** is aware of that, no other program will use it
 
-### [[Ideas]]
+### [[Problem statements]]
