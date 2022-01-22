@@ -1,0 +1,15 @@
+The only tool at hand with the 8088 CPU, is the INT3 (0xCC) break point instruction. We need to catch events, when the program loads segment registers with values high enough to access BIOS area.
+
+The plan:
+- When program switches to CGA resolution, we scan for MOV ES,something and MOV DS,something instructions
+- Create a copy those instructions, and place an INT3+NOPs instead
+- When INT3 is hit, simulate original instruction running (loading of segment register)
+- Check if it's pointing into BIOS ROM area
+- If it points to BIOS: modify it to point to RAM, with suitable offset to reach RAM based char set bitmap
+- Otherwise just remove break point, and continue running the application
+
+There are some catches with this method:
+- When placing a break point, we need to make sure the 8E byte (MOV {ES,DS},something instruction) is not part of an other instruction
+ - For that, we need to implement a sort of disassembler, and check bytes before 8E
+- We also need to make sure, that we don't place break point into data area, only into code
+ - The previous part could help: if it finds illegal CPU opcodes, then it's probably a data area, and skips creating B.P.
