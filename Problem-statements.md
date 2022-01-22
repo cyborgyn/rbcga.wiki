@@ -30,3 +30,5 @@ Some programs use the BIOS embedded char set, to display text in CGA mode. This 
 The problem is: on Rainbow 100, that memory area is also ROM address, but contains very different data (code), which doesn't display as characters at all. Also, 8088 has no instrumentation capability as later CPUs to catch memory reads of a region, and on Rainbow there is no support to map RAM into that ROM area, to be able to overwrite with a char bitmap.
 
 We need an alternative method for that to mitigate Char bitmap reads.
+
+Possible [[Solution for BIOS char set]]
