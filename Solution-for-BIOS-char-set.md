@@ -2,8 +2,8 @@ The only tool at hand with the 8088 CPU, is the INT3 (0xCC) break point instruct
 
 The plan:
 - When program switches to CGA resolution, we scan for MOV ES,something and MOV DS,something instructions
-- Create a copy those instructions, and place an INT3+NOPs instead
-- When INT3 is hit, simulate original instruction running (loading of segment register)
+- Create a copy of those instructions, and place an INT3+NOPs instead
+- When INT3 is hit, simulate original instruction execution (loading of segment register)
 - Check if it's pointing into BIOS ROM area
 - If it points to BIOS: modify it to point to RAM, with suitable offset to reach RAM based char set bitmap
 - Otherwise just remove break point, and continue running the application
