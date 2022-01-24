@@ -17,3 +17,5 @@ There are some catches with this method:
   - Also, since the only possibly used register we can not simulate is CS (code segment), we need to substitute this special case with a different segment register, for the simulation
 - We also need to make sure, that we don't place break point into data area, only into code
   - The previous part could help: if it finds illegal CPU opcodes, then it's probably a data area, and skips creating B.P.
+  - An other mitigation would be, that when we found a BIOS segment load, we remove all other breakpoints
+- There are 2 other ways to put value into segment register: POP sreg, and LDS/LES reg,mem instructions. We need to handle those as well.
